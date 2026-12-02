@@ -38,7 +38,18 @@ function createGemini({ apiKey, model = 'gemini-3.1-flash-lite', fetchImpl = fet
       );
 
       if (response.status === 429) throw new ChatError('rate_limited', 429);
-      if (!response.ok) throw new ChatError('provider_unavailable', 502);
+      if (!response.ok) {
+  const data = await response.json().catch(() => ({}));
+
+  console.error('[GEMINI API ERROR]', {
+    model: model,
+    status: response.status,
+    errorStatus: data.error?.status,
+    errorCode: data.error?.code
+  });
+
+  throw new ChatError('provider_unavailable', 502);
+}
 
       const data = await response.json();
       const candidate = data.candidates?.[0];
