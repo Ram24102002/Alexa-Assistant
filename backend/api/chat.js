@@ -34,7 +34,7 @@ async function readMessages(req) {
   return messages.map(({ role, text }) => ({ role, text: text.trim() }));
 }
 
-function createHandler({ env = process.env, providerFactory = createProvider, timeoutMs = 4000 } = {}) {
+function createHandler({ env = process.env, providerFactory = createProvider, timeoutMs = 5000 } = {}) {
   return async function chat(req, res) {
     function send(status, body) {
       res.statusCode = status;

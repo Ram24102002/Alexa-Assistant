@@ -27,7 +27,12 @@ function createGemini({ apiKey, model = 'gemini-3.1-flash-lite', fetchImpl = fet
               role: role === 'assistant' ? 'model' : 'user',
               parts: [{ text }]
             })),
-            generationConfig: { maxOutputTokens: 256 }
+            generationConfig: {
+  maxOutputTokens: 128,
+  thinkingConfig: {
+    thinkingLevel: 'MINIMAL'
+  }
+}
           })
         }
       );
