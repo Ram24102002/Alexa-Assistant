@@ -1,0 +1,5 @@
+{
+  "name": "echo-smart-assistant-backend",
+  "private": true,
+  "engines": { "node": "22.x" }
+}
